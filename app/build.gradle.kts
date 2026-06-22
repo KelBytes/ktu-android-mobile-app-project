@@ -40,6 +40,9 @@ android {
 
 dependencies {
     implementation(platform(libs.compose.bom))
+    implementation("com.google.code.gson:gson:2.14.0")
+    implementation("com.squareup.retrofit2:converter-gson:3.0.0")
+    implementation("com.auth0:java-jwt:4.5.2")
     implementation(libs.activity.compose)
     implementation(libs.activity.ktx)
     implementation(libs.annotation)
@@ -52,6 +55,7 @@ dependencies {
     implementation(libs.lifecycle.viewmodel.ktx)
     implementation(libs.material)
     implementation(libs.material3)
+    implementation(libs.retrofit2.retrofit)
     implementation(libs.ui)
     implementation(libs.ui.graphics)
     implementation(libs.ui.tooling.preview)

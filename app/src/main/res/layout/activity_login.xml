@@ -57,6 +57,7 @@
                 android:textStyle="normal" />
 
             <com.google.android.material.textfield.TextInputLayout
+                android:id = "@+id/emailTextFieldLayout"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="24dp"
@@ -64,6 +65,7 @@
                 >
 
                 <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/emailTextField"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:hint="@string/prompt_email"
@@ -72,6 +74,7 @@
 
             </com.google.android.material.textfield.TextInputLayout>
             <com.google.android.material.textfield.TextInputLayout
+                android:id = "@+id/passwordTextFieldLayout"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="24dp"
@@ -79,6 +82,7 @@
                 app:endIconMode="password_toggle"
                 >
                 <com.google.android.material.textfield.TextInputEditText
+                    android:id = "@+id/passwordTextField"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:hint="@string/prompt_password"
@@ -87,14 +91,35 @@
                     />
             </com.google.android.material.textfield.TextInputLayout>
 
-            <com.google.android.material.button.MaterialButton
+            <FrameLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="@string/action_log_in_short"
-                app:backgroundTint="@color/accent"
-                android:textColor="@color/black"
-                android:layout_marginTop="48dp"
-                app:cornerRadius="8dp"/>
+                android:layout_marginTop="48dp">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/submit_button"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/action_log_in_short"
+                    app:backgroundTint="@color/accent"
+                    android:textColor="@color/black"
+                    app:cornerRadius="8dp"/>
+
+                <com.google.android.material.progressindicator.CircularProgressIndicator
+                    android:id="@+id/loading_indicator"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:visibility="gone"
+                    app:indicatorColor="@color/darknavyblue"
+                    app:trackColor="@color/white"
+                    app:indicatorSize="24dp"
+                    app:trackThickness="3dp"
+                    android:padding="4dp"
+                   android:indeterminate="true"/>
+
+            </FrameLayout>
+
 
             <LinearLayout
                 android:layout_width="wrap_content"
@@ -112,7 +137,6 @@
                     android:layout_height="wrap_content"
                     android:text="@string/action_register_link"
                     android:textColor="@color/accent"
-                    android:layout_marginLeft="4dp"
                     android:layout_gravity="center"
                     android:textStyle="bold"/>
             </LinearLayout>
