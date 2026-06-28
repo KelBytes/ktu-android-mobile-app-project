@@ -6,4 +6,5 @@
     <color name="subtitle">#D6E0FF</color>
     <color name="authfield_bg">#232839</color>
     <color name="accent">#E7C9A5</color>
+    <color name="homeScreenBackground">#121212</color>
 </resources>

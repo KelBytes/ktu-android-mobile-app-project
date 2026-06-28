@@ -1,4 +1,4 @@
-package com.kelbytes.bookwise;
+package com.kelbytes.bookwise.auth;
 
 import android.content.Context;
 import android.content.Intent;
@@ -19,6 +19,10 @@ import com.google.android.material.progressindicator.CircularProgressIndicator;
 import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
 import com.google.gson.Gson;
+import com.kelbytes.bookwise.ApiClient;
+import com.kelbytes.bookwise.Constants;
+import com.kelbytes.bookwise.MainActivity;
+import com.kelbytes.bookwise.R;
 
 import okhttp3.ResponseBody;
 import retrofit2.Call;

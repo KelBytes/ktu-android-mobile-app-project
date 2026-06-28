@@ -42,7 +42,7 @@ dependencies {
     implementation(platform(libs.compose.bom))
     implementation("com.google.code.gson:gson:2.14.0")
     implementation("com.squareup.retrofit2:converter-gson:3.0.0")
-    implementation("com.auth0:java-jwt:4.5.2")
+    implementation("com.auth0.android:jwtdecode:2.0.2")
     implementation(libs.activity.compose)
     implementation(libs.activity.ktx)
     implementation(libs.annotation)

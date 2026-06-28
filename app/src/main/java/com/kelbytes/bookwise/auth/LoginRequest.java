@@ -1,4 +1,4 @@
-package com.kelbytes.bookwise;
+package com.kelbytes.bookwise.auth;
 
 public class LoginRequest {
     private String password;

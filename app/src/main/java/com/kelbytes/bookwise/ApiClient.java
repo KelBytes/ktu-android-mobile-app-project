@@ -10,5 +10,5 @@ public class ApiClient {
             .addConverterFactory(GsonConverterFactory.create())
             .build();
 
-    static ApiClientInterface apiClient = retrofit.create(ApiClientInterface.class);
+    public static ApiClientInterface apiClient = retrofit.create(ApiClientInterface.class);
 }

@@ -4,12 +4,25 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
+import android.util.Log;
+import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
+
+import com.auth0.android.jwt.Claim;
+import com.auth0.android.jwt.JWT;
+import com.kelbytes.bookwise.auth.LoginActivity;
+
+import java.util.List;
+
+import retrofit2.Call;
+import retrofit2.Callback;
+import retrofit2.Response;
 
 public class MainActivity extends AppCompatActivity {
 
@@ -32,6 +45,37 @@ public class MainActivity extends AppCompatActivity {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
+        });
+
+        TextView greetingText = findViewById(R.id.custom_greeting);
+        JWT jwt = new JWT(token);
+        Claim userName = jwt.getClaim("name");
+        String userFirstName = Utils.getFirstName(userName.asString());
+        greetingText.setText(
+                getString(R.string.greeting, userFirstName)
+        );
+
+        ApiClient.apiClient.getBooks().enqueue(new Callback<BookResponse>() {
+            @Override
+            public void onResponse(@NonNull Call<BookResponse> call, @NonNull Response<BookResponse> response) {
+                if (response.isSuccessful() && response.body() != null) {
+                    BookResponse bookResponse = response.body();
+                    List<GenreRows> genreRows = bookResponse.getData();
+
+                    if (genreRows != null && !genreRows.isEmpty()) {
+                        Book featuredBook = genreRows.get(0).getBooks().get(0);
+                        // set up featured book UI here
+                        // set up RecyclerView with genreRows here
+                    }
+                } else {
+                    // handle error
+                }
+            }
+
+            @Override
+            public void onFailure(@NonNull Call<BookResponse> call, @NonNull Throwable t) {
+                Log.e("HomeFragment", "Failed to fetch books", t);
+            }
         });
     }
 }
