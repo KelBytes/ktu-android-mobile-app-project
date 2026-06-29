@@ -15,6 +15,6 @@ public interface ApiClientInterface {
     @POST("/api/mobile/auth/login")
     Call<LoginResponse> login(@Body LoginRequest loginRequestBody);
 
-    @POST("/api/mobile/books")
+    @GET("/api/mobile/books")
     Call<BookResponse> getBooks();
 }

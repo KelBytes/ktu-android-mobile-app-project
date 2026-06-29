@@ -1,14 +1,21 @@
 package com.kelbytes.bookwise;
 
 import android.app.Application;
+import android.content.Context;
+
+import com.kelbytes.bookwise.PreferenceManager;
 
 public class MyApp extends Application {
+    private static Context appContext;
+
     @Override
     public void onCreate() {
         super.onCreate();
+        appContext = getApplicationContext();
+        PreferenceManager.init(appContext);
+    }
 
-        // This guarantees storage is ready before any activity or network call runs
-        PreferenceManager.init(getApplicationContext());
+    public static Context getAppContext() {
+        return appContext;
     }
 }
-

@@ -13,6 +13,8 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 
 import com.auth0.android.jwt.Claim;
 import com.auth0.android.jwt.JWT;
@@ -55,6 +57,10 @@ public class MainActivity extends AppCompatActivity {
                 getString(R.string.greeting, userFirstName)
         );
 
+        RecyclerView bookGenreRecyclerView = findViewById(R.id.book_genres);
+        bookGenreRecyclerView.setLayoutManager(new LinearLayoutManager(this));
+
+
         ApiClient.apiClient.getBooks().enqueue(new Callback<BookResponse>() {
             @Override
             public void onResponse(@NonNull Call<BookResponse> call, @NonNull Response<BookResponse> response) {
@@ -65,7 +71,10 @@ public class MainActivity extends AppCompatActivity {
                     if (genreRows != null && !genreRows.isEmpty()) {
                         Book featuredBook = genreRows.get(0).getBooks().get(0);
                         // set up featured book UI here
-                        // set up RecyclerView with genreRows here
+
+                        GenreRowsAdapter genreRowsAdapter = new GenreRowsAdapter(genreRows);
+
+                        bookGenreRecyclerView.setAdapter(genreRowsAdapter);
                     }
                 } else {
                     // handle error

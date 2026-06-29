@@ -43,6 +43,8 @@ dependencies {
     implementation("com.google.code.gson:gson:2.14.0")
     implementation("com.squareup.retrofit2:converter-gson:3.0.0")
     implementation("com.auth0.android:jwtdecode:2.0.2")
+    implementation("com.github.bumptech.glide:glide:5.0.5")
+    implementation("com.squareup.okhttp3:logging-interceptor:5.4.0")
     implementation(libs.activity.compose)
     implementation(libs.activity.ktx)
     implementation(libs.annotation)

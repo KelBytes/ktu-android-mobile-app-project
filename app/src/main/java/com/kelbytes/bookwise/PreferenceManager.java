@@ -4,7 +4,7 @@ import android.content.Context;
 import android.content.SharedPreferences;
 
 public class PreferenceManager {
-    private static final String PREF_NAME = "com.kelbytes.bookwise.pref";
+    private static final String PREF_NAME = "com.kelbytes.bookwise.prefs";
     private static SharedPreferences sharedPreferences;
 
     // Call this once in your Application class
