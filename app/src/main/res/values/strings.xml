@@ -17,4 +17,6 @@
     <string name="greeting">Hey %1$s</string>
     <string name="genre">%1$s</string>
     <string name="image_description">Book_Cover</string>
+    <string name="error_message">Something went wrong</string>
+    <string name="retry">Retry</string>
 </resources>

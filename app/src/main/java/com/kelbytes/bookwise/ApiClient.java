@@ -15,7 +15,7 @@ public class ApiClient {
             .addInterceptor(logging)
             .build();
     static Retrofit retrofit = new Retrofit.Builder()
-            .baseUrl("http://192.168.0.3:3000")
+            .baseUrl("https://fullstack-library-zeta.vercel.app/api/mobile/")
             .addConverterFactory(GsonConverterFactory.create())
             .client(okHttpClient)
             .build();

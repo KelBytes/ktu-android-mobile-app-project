@@ -9,12 +9,12 @@ import retrofit2.http.GET;
 import retrofit2.http.POST;
 
 public interface ApiClientInterface {
-    @GET("/api/mobile/health")
+    @GET("health")
     Call<Health> checkApiHealth();
 
-    @POST("/api/mobile/auth/login")
+    @POST("auth/login")
     Call<LoginResponse> login(@Body LoginRequest loginRequestBody);
 
-    @GET("/api/mobile/books")
+    @GET("books")
     Call<BookResponse> getBooks();
 }

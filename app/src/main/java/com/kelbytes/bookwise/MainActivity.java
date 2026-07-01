@@ -5,6 +5,8 @@ import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.util.Log;
+import android.view.View;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
@@ -18,6 +20,8 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.auth0.android.jwt.Claim;
 import com.auth0.android.jwt.JWT;
+import com.google.android.material.button.MaterialButton;
+import com.google.android.material.progressindicator.CircularProgressIndicator;
 import com.kelbytes.bookwise.auth.LoginActivity;
 
 import java.util.List;
@@ -58,32 +62,43 @@ public class MainActivity extends AppCompatActivity {
         );
 
         RecyclerView bookGenreRecyclerView = findViewById(R.id.book_genres);
+        LinearLayout errorState = findViewById(R.id.error_state);
+        MaterialButton retryButton = findViewById(R.id.retry_button);
+        CircularProgressIndicator loadingIndicator = findViewById(R.id.loading_indicator);
+
         bookGenreRecyclerView.setLayoutManager(new LinearLayoutManager(this));
+
+        retryButton.setOnClickListener(v -> fetchBooks(bookGenreRecyclerView, errorState, loadingIndicator));
+        fetchBooks(bookGenreRecyclerView, errorState, loadingIndicator);
+    }
+
+    private void fetchBooks(RecyclerView recyclerView, LinearLayout errorState, CircularProgressIndicator loadingIndicator) {
+        errorState.setVisibility(View.GONE);
+        recyclerView.setVisibility(View.GONE);
+        loadingIndicator.setVisibility(View.VISIBLE);
 
 
         ApiClient.apiClient.getBooks().enqueue(new Callback<BookResponse>() {
             @Override
             public void onResponse(@NonNull Call<BookResponse> call, @NonNull Response<BookResponse> response) {
+                loadingIndicator.setVisibility(View.GONE);
                 if (response.isSuccessful() && response.body() != null) {
-                    BookResponse bookResponse = response.body();
-                    List<GenreRows> genreRows = bookResponse.getData();
-
+                    List<GenreRows> genreRows = response.body().getData();
                     if (genreRows != null && !genreRows.isEmpty()) {
-                        Book featuredBook = genreRows.get(0).getBooks().get(0);
-                        // set up featured book UI here
-
-                        GenreRowsAdapter genreRowsAdapter = new GenreRowsAdapter(genreRows);
-
-                        bookGenreRecyclerView.setAdapter(genreRowsAdapter);
+                        recyclerView.setVisibility(View.VISIBLE);
+                        GenreRowsAdapter adapter = new GenreRowsAdapter(genreRows);
+                        recyclerView.setAdapter(adapter);
                     }
                 } else {
-                    // handle error
+                    errorState.setVisibility(View.VISIBLE);
                 }
             }
 
             @Override
             public void onFailure(@NonNull Call<BookResponse> call, @NonNull Throwable t) {
-                Log.e("HomeFragment", "Failed to fetch books", t);
+                loadingIndicator.setVisibility(View.GONE);
+                errorState.setVisibility(View.VISIBLE);
+                Log.e("MainActivity", "Failed to fetch books", t);
             }
         });
     }
